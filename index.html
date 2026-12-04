@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CloudPulse — Cloud-Based Smart Resource Monitoring &amp; Management System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebarBackdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+    <!-- Sidebar Navigation -->
+    <aside id="sidebar" class="sidebar" aria-label="Primary Navigation">
+      <div class="sidebar-brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M6.5 19h11a4.5 4.5 0 0 0 .9-8.91A5.5 5.5 0 0 0 7.7 8.4 4 4 0 0 0 6.5 19Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M8 14.5h2l1.3-2.5 1.8 4 1.4-2.5H16" stroke="#38bdf8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">CloudPulse</span>
+          <span class="brand-sub">AWS Resource Monitor</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button class="nav-item active" data-view="overview" type="button">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <rect x="3" y="3" width="7" height="9" rx="1.5" />
+            <rect x="14" y="3" width="7" height="5" rx="1.5" />
+            <rect x="14" y="12" width="7" height="9" rx="1.5" />
+            <rect x="3" y="16" width="7" height="5" rx="1.5" />
+          </svg>
+          <span>Overview</span>
+        </button>
+
+        <button class="nav-item" data-view="instances" type="button">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <rect x="3" y="4" width="18" height="6" rx="1.5" />
+            <rect x="3" y="14" width="18" height="6" rx="1.5" />
+            <circle cx="7" cy="7" r="1" fill="currentColor" />
+            <circle cx="7" cy="17" r="1" fill="currentColor" />
+          </svg>
+          <span>EC2 Instances</span>
+          <span id="navInstanceCount" class="nav-pill">6</span>
+        </button>
+
+        <button class="nav-item" data-view="alerts" type="button">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z" />
+            <line x1="12" y1="9" x2="12" y2="13" />
+            <line x1="12" y1="17" x2="12.01" y2="17" />
+          </svg>
+          <span>Alerts &amp; Thresholds</span>
+          <span id="navAlertBadge" class="nav-pill nav-pill-danger">0</span>
+        </button>
+
+        <button class="nav-item" data-view="capacity" type="button">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+          </svg>
+          <span>Capacity &amp; Cost</span>
+        </button>
+
+        <button class="nav-item" data-view="settings" type="button">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="12" cy="12" r="3" />
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z" />
+          </svg>
+          <span>API &amp; Project Info</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="pipeline-card">
+          <div class="pipeline-title">Architecture Pipeline</div>
+          <div class="pipeline-steps">
+            <span class="pipe-node">AWS EC2</span>
+            <span class="pipe-arrow">&rarr;</span>
+            <span class="pipe-node">CloudWatch</span>
+            <span class="pipe-arrow">&rarr;</span>
+            <span class="pipe-node">Spring Boot</span>
+          </div>
+          <div class="pipeline-meta">Group 104 &bull; GLA University</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="main-wrapper">
+      <!-- Top Header -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="mobileMenuBtn" class="icon-btn mobile-only" type="button" aria-label="Toggle Menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
+          </button>
+          <div>
+            <h1 id="pageTitle" class="page-title">Cloud Infrastructure Overview</h1>
+            <p id="pageSubtitle" class="page-subtitle">Real-time Amazon CloudWatch telemetry &amp; threshold monitoring</p>
+          </div>
+        </div>
+
+        <div class="topbar-controls">
+          <div id="connectionBadge" class="mode-badge mode-sim" title="Click to configure Spring Boot API connection">
+            <span class="pulse-dot"></span>
+            <span id="connectionLabel">Simulation Mode</span>
+          </div>
+
+          <label class="select-wrap" aria-label="Filter by AWS Region">
+            <select id="regionFilter" class="control-select">
+              <option value="all">All Regions</option>
+              <option value="ap-south-1">ap-south-1 (Mumbai)</option>
+              <option value="us-east-1">us-east-1 (N. Virginia)</option>
+              <option value="eu-west-1">eu-west-1 (Ireland)</option>
+            </select>
+          </label>
+
+          <div class="segmented" role="group" aria-label="Time Window">
+            <button class="seg-btn active" data-window="15m" type="button">15m</button>
+            <button class="seg-btn" data-window="1h" type="button">1h</button>
+            <button class="seg-btn" data-window="6h" type="button">6h</button>
+            <button class="seg-btn" data-window="24h" type="button">24h</button>
+          </div>
+
+          <button id="toggleStreamBtn" class="btn btn-secondary" type="button" title="Pause or resume live telemetry polling">
+            <span id="streamBtnIcon">&#9646;&#9646;</span>
+            <span id="streamBtnText">Live</span>
+          </button>
+
+          <button id="simulateSpikeBtn" class="btn btn-warning-outline" type="button" title="Simulate CPU/Network spike on a random running instance to test threshold alerts">
+            Simulate Spike
+          </button>
+
+          <button id="themeToggleBtn" class="icon-btn" type="button" aria-label="Toggle Light/Dark Theme" title="Toggle Light/Dark Theme">
+            <svg id="themeIconSun" class="hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="5" />
+              <line x1="12" y1="1" x2="12" y2="3" />
+              <line x1="12" y1="21" x2="12" y2="23" />
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+              <line x1="1" y1="12" x2="3" y2="12" />
+              <line x1="21" y1="12" x2="23" y2="12" />
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+            </svg>
+            <svg id="themeIconMoon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z" />
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Content Views -->
+      <main class="content">
+        <!-- VIEW 1: OVERVIEW -->
+        <section id="view-overview" class="view active">
+          <!-- KPI Grid -->
+          <div class="kpi-grid">
+            <article class="kpi-card">
+              <div class="kpi-head">
+                <span class="kpi-label">Monitored EC2 Instances</span>
+                <span class="kpi-chip chip-info">AWS EC2</span>
+              </div>
+              <div class="kpi-value" id="kpiTotalInstances">0</div>
+              <div class="kpi-foot" id="kpiInstanceBreakdown">0 running &bull; 0 stopped</div>
+            </article>
+
+            <article class="kpi-card">
+              <div class="kpi-head">
+                <span class="kpi-label">Avg Fleet CPU Utilization</span>
+                <span id="kpiCpuStatus" class="kpi-chip chip-ok">Normal</span>
+              </div>
+              <div class="kpi-value-row">
+                <span class="kpi-value" id="kpiAvgCpu">0.0%</span>
+                <canvas id="sparkAvgCpu" class="kpi-spark" width="90" height="32"></canvas>
+              </div>
+              <div class="kpi-foot" id="kpiCpuThresholdNote">Warn &ge; 75% &bull; Crit &ge; 90%</div>
+            </article>
+
+            <article class="kpi-card">
+              <div class="kpi-head">
+                <span class="kpi-label">Network Activity (In / Out)</span>
+                <span class="kpi-chip chip-accent">CloudWatch</span>
+              </div>
+              <div class="kpi-value-row">
+                <span class="kpi-value" id="kpiNetworkTotal">0.0 MB/s</span>
+                <canvas id="sparkNetwork" class="kpi-spark" width="90" height="32"></canvas>
+              </div>
+              <div class="kpi-foot" id="kpiNetworkSplit">In: 0.0 MB/s &bull; Out: 0.0 MB/s</div>
+            </article>
+
+            <article class="kpi-card">
+              <div class="kpi-head">
+                <span class="kpi-label">Active Threshold Alerts</span>
+                <span id="kpiAlertChip" class="kpi-chip chip-ok">Healthy</span>
+              </div>
+              <div class="kpi-value" id="kpiActiveAlerts">0</div>
+              <div class="kpi-foot" id="kpiAlertBreakdown">0 critical &bull; 0 warning</div>
+            </article>
+
+            <article class="kpi-card">
+              <div class="kpi-head">
+                <span class="kpi-label">Est. Monthly Compute Cost</span>
+                <span class="kpi-chip chip-neutral">Cost View</span>
+              </div>
+              <div class="kpi-value" id="kpiMonthlyCost">$0.00</div>
+              <div class="kpi-foot" id="kpiCostNote">Across active instances</div>
+            </article>
+          </div>
+
+          <!-- Charts Row -->
+          <div class="charts-grid">
+            <article class="panel">
+              <div class="panel-header">
+                <div>
+                  <h2 class="panel-title">CPU Utilization (%)</h2>
+                  <p class="panel-subtitle">CloudWatch <code>CPUUtilization</code> &mdash; <span id="cpuChartTarget">Fleet Average &amp; Selected Instance</span></p>
+                </div>
+                <div class="panel-actions">
+                  <select id="chartInstanceSelect" class="control-select control-select-sm" aria-label="Select instance for telemetry chart">
+                    <option value="fleet">Fleet Average</option>
+                  </select>
+                </div>
+              </div>
+              <div class="chart-wrap">
+                <canvas id="cpuMainChart" class="telemetry-canvas"></canvas>
+              </div>
+              <div class="chart-legend">
+                <span class="legend-item"><i class="swatch swatch-primary"></i> CPU Utilization</span>
+                <span class="legend-item"><i class="swatch swatch-warn-dash"></i> Warning Threshold</span>
+                <span class="legend-item"><i class="swatch swatch-crit-dash"></i> Critical Threshold</span>
+              </div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-header">
+                <div>
+                  <h2 class="panel-title">Network Activity (Mbps)</h2>
+                  <p class="panel-subtitle">CloudWatch <code>NetworkIn</code> &amp; <code>NetworkOut</code> throughput</p>
+                </div>
+                <div class="panel-actions">
+                  <span id="netPeakReadout" class="mono-tag">Peak: 0.0 Mbps</span>
+                </div>
+              </div>
+              <div class="chart-wrap">
+                <canvas id="networkMainChart" class="telemetry-canvas"></canvas>
+              </div>
+              <div class="chart-legend">
+                <span class="legend-item"><i class="swatch swatch-cyan"></i> Network In (Mbps)</span>
+                <span class="legend-item"><i class="swatch swatch-indigo"></i> Network Out (Mbps)</span>
+                <span class="legend-item"><i class="swatch swatch-warn-dash"></i> Net Threshold</span>
+              </div>
+            </article>
+          </div>
+
+          <!-- Overview Bottom Split: Instances Snapshot & Recent Alerts -->
+          <div class="split-grid">
+            <article class="panel">
+              <div class="panel-header">
+                <div>
+                  <h2 class="panel-title">Cloud Resources Status</h2>
+                  <p class="panel-subtitle">Click any EC2 instance to inspect live metrics and controls</p>
+                </div>
+                <button class="btn btn-ghost btn-sm" data-goto="instances" type="button">View All &rarr;</button>
+              </div>
+              <div class="table-scroll">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Instance</th>
+                      <th>Type &amp; Region</th>
+                      <th>Status</th>
+                      <th>CPU</th>
+                      <th>Network</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="overviewInstancesBody"></tbody>
+                </table>
+              </div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-header">
+                <div>
+                  <h2 class="panel-title">Threshold Alert Feed</h2>
+                  <p class="panel-subtitle">Real-time threshold breaches &amp; recovery logs</p>
+                </div>
+                <button class="btn btn-ghost btn-sm" data-goto="alerts" type="button">Configure Rules &rarr;</button>
+              </div>
+              <div id="overviewAlertFeed" class="alert-feed"></div>
+            </article>
+          </div>
+        </section>
+
+        <!-- VIEW 2: EC2 INSTANCES -->
+        <section id="view-instances" class="view">
+          <div class="panel">
+            <div class="panel-header panel-header-wrap">
+              <div>
+                <h2 class="panel-title">AWS EC2 Instance Inventory</h2>
+                <p class="panel-subtitle">Manage simulated or live AWS EC2 instances monitored via Spring Boot REST API</p>
+              </div>
+              <div class="toolbar-row">
+                <input id="instanceSearch" class="text-input" type="search" placeholder="Search by name, ID, or IP..." />
+                <select id="instanceStatusFilter" class="control-select">
+                  <option value="all">All Statuses</option>
+                  <option value="running">Running</option>
+                  <option value="warning">Warning</option>
+                  <option value="critical">Critical</option>
+                  <option value="stopped">Stopped</option>
+                </select>
+                <button id="openAddInstanceBtn" class="btn btn-primary" type="button">+ Register Instance</button>
+              </div>
+            </div>
+
+            <div class="table-scroll">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Instance Name / ID</th>
+                    <th>Type</th>
+                    <th>Region</th>
+                    <th>Public IP</th>
+                    <th>Status</th>
+                    <th>CPU %</th>
+                    <th>Memory %</th>
+                    <th>Net I/O</th>
+                    <th>Est. Cost/mo</th>
+                    <th>Controls</th>
+                  </tr>
+                </thead>
+                <tbody id="allInstancesBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 3: ALERTS & THRESHOLDS -->
+        <section id="view-alerts" class="view">
+          <div class="alerts-layout">
+            <article class="panel">
+              <div class="panel-header">
+                <div>
+                  <h2 class="panel-title">Configurable Utilization Thresholds</h2>
+                  <p class="panel-subtitle">Rules persisted to MySQL (via Spring Boot) or local browser storage</p>
+                </div>
+              </div>
+
+              <form id="thresholdForm" class="threshold-form">
+                <div class="form-section">
+                  <h3 class="form-section-title">CPU Utilization Thresholds (%)</h3>
+                  <div class="form-grid-2">
+                    <label class="field">
+                      <span>Warning Level (%)</span>
+                      <input id="thCpuWarn" type="number" min="10" max="95" required />
+                    </label>
+                    <label class="field">
+                      <span>Critical Level (%)</span>
+                      <input id="thCpuCrit" type="number" min="20" max="100" required />
+                    </label>
+                  </div>
+                </div>
+
+                <div class="form-section">
+                  <h3 class="form-section-title">Network Throughput Thresholds (Mbps)</h3>
+                  <div class="form-grid-2">
+                    <label class="field">
+                      <span>Warning Level (Mbps)</span>
+                      <input id="thNetWarn" type="number" min="10" max="1000" required />
+                    </label>
+                    <label class="field">
+                      <span>Critical Level (Mbps)</span>
+                      <input id="thNetCrit" type="number" min="20" max="2000" required />
+                    </label>
+                  </div>
+                </div>
+
+                <div class="form-section">
+                  <h3 class="form-section-title">Memory &amp; Evaluation Window</h3>
+                  <div class="form-grid-2">
+                    <label class="field">
+                      <span>Memory Warning (%)</span>
+                      <input id="thMemWarn" type="number" min="20" max="98" required />
+                    </label>
+                    <label class="field">
+                      <span>Breach Polls Before Alert</span>
+                      <input id="thConsecutivePolls" type="number" min="1" max="5" required />
+                    </label>
+                  </div>
+                </div>
+
+                <label class="checkbox-row">
+                  <input id="thAutoResolve" type="checkbox" />
+                  <span>Automatically mark alerts resolved when utilization returns below warning threshold</span>
+                </label>
+
+                <div class="form-actions">
+                  <button class="btn btn-primary" type="submit">Save Threshold Rules</button>
+                  <button id="resetThresholdsBtn" class="btn btn-secondary" type="button">Restore Defaults</button>
+                </div>
+              </form>
+            </article>
+
+            <article class="panel">
+              <div class="panel-header panel-header-wrap">
+                <div>
+                  <h2 class="panel-title">Alert History &amp; Incident Log</h2>
+                  <p class="panel-subtitle">Audit trail of threshold breaches, acknowledgements, and resolutions</p>
+                </div>
+                <div class="toolbar-row">
+                  <select id="alertSeverityFilter" class="control-select control-select-sm">
+                    <option value="all">All Severities</option>
+                    <option value="CRITICAL">Critical</option>
+                    <option value="WARNING">Warning</option>
+                  </select>
+                  <select id="alertStateFilter" class="control-select control-select-sm">
+                    <option value="all">All States</option>
+                    <option value="ACTIVE">Active</option>
+                    <option value="ACKNOWLEDGED">Acknowledged</option>
+                    <option value="RESOLVED">Resolved</option>
+                  </select>
+                  <button id="ackAllAlertsBtn" class="btn btn-secondary btn-sm" type="button">Acknowledge All</button>
+                  <button id="exportAlertsCsvBtn" class="btn btn-secondary btn-sm" type="button">Export CSV</button>
+                </div>
+              </div>
+
+              <div class="table-scroll">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Time</th>
+                      <th>Severity</th>
+                      <th>Instance</th>
+                      <th>Metric</th>
+                      <th>Observed / Rule</th>
+                      <th>State</th>
+                      <th>Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="alertHistoryBody"></tbody>
+                </table>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- VIEW 4: CAPACITY & COST -->
+        <section id="view-capacity" class="view">
+          <div class="kpi-grid kpi-grid-3">
+            <article class="kpi-card">
+              <div class="kpi-head">
+                <span class="kpi-label">Projected Monthly AWS Spend</span>
+                <span class="kpi-chip chip-info">EC2 On-Demand</span>
+              </div>
+              <div class="kpi-value" id="capMonthlySpend">$0.00</div>
+              <div class="kpi-foot" id="capAnnualSpend">$0.00 annualized estimate</div>
+            </article>
+
+            <article class="kpi-card">
+              <div class="kpi-head">
+                <span class="kpi-label">Potential Right-Sizing Savings</span>
+                <span class="kpi-chip chip-ok">Optimization</span>
+              </div>
+              <div class="kpi-value" id="capPotentialSavings">$0.00/mo</div>
+              <div class="kpi-foot" id="capIdleCount">0 underutilized instances detected</div>
+            </article>
+
+            <article class="kpi-card">
+              <div class="kpi-head">
+                <span class="kpi-label">Fleet Capacity Health</span>
+                <span class="kpi-chip chip-accent">Efficiency</span>
+              </div>
+              <div class="kpi-value" id="capEfficiencyScore">0%</div>
+              <div class="kpi-foot">Based on optimal 30%&ndash;70% target CPU band</div>
+            </article>
+          </div>
+
+          <div class="charts-grid">
+            <article class="panel">
+              <div class="panel-header">
+                <div>
+                  <h2 class="panel-title">Monthly Cost Breakdown by Instance ($)</h2>
+                  <p class="panel-subtitle">Identify highest-cost nodes for capacity planning</p>
+                </div>
+              </div>
+              <div class="chart-wrap">
+                <canvas id="costBreakdownChart" class="telemetry-canvas"></canvas>
+              </div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-header">
+                <div>
+                  <h2 class="panel-title">Capacity &amp; Cost Recommendations</h2>
+                  <p class="panel-subtitle">Automated right-sizing and workload balancing advice</p>
+                </div>
+              </div>
+              <div id="recommendationsList" class="recommendations-list"></div>
+            </article>
+          </div>
+        </section>
+
+        <!-- VIEW 5: API & PROJECT INFO -->
+        <section id="view-settings" class="view">
+          <div class="settings-grid">
+            <article class="panel">
+              <div class="panel-header">
+                <div>
+                  <h2 class="panel-title">Spring Boot Backend Integration</h2>
+                  <p class="panel-subtitle">Connect this HTML/CSS/JS frontend to your Java Spring Boot REST API &amp; MySQL backend</p>
+                </div>
+              </div>
+
+              <form id="apiSettingsForm" class="threshold-form">
+                <label class="field">
+                  <span>Data Source Mode</span>
+                  <select id="settingDataMode" class="control-select">
+                    <option value="simulation">Simulation Mode (Built-in CloudWatch Telemetry Engine)</option>
+                    <option value="api">Live Spring Boot REST API (Auto-fallback to Simulation if offline)</option>
+                  </select>
+                </label>
+
+                <label class="field">
+                  <span>Spring Boot API Base URL</span>
+                  <input id="settingApiBaseUrl" type="url" placeholder="http://localhost:8080/api" required />
+                </label>
+
+                <label class="field">
+                  <span>Telemetry Polling Interval</span>
+                  <select id="settingPollInterval" class="control-select">
+                    <option value="2000">Every 2 seconds (Demo / Real-time)</option>
+                    <option value="5000">Every 5 seconds</option>
+                    <option value="10000">Every 10 seconds</option>
+                    <option value="30000">Every 30 seconds</option>
+                  </select>
+                </label>
+
+                <div class="form-actions">
+                  <button class="btn btn-primary" type="submit">Save Integration Settings</button>
+                  <button id="testApiBtn" class="btn btn-secondary" type="button">Test Backend Connection</button>
+                  <button id="resetDemoDataBtn" class="btn btn-danger-outline" type="button">Reset Demo Data</button>
+                </div>
+                <div id="apiTestResult" class="api-test-result hidden"></div>
+              </form>
+
+              <div class="api-contract-box">
+                <h3 class="form-section-title">Expected Spring Boot REST Endpoints</h3>
+                <ul class="endpoint-list">
+                  <li><code>GET /api/health</code> &mdash; Backend &amp; MySQL health check</li>
+                  <li><code>GET /api/resources</code> &mdash; List monitored EC2 instances &amp; latest metrics</li>
+                  <li><code>POST /api/resources</code> &mdash; Register a new EC2 resource in MySQL</li>
+                  <li><code>GET /api/metrics/{instanceId}?window=15m</code> &mdash; CloudWatch time-series points</li>
+                  <li><code>GET /api/alerts</code> &amp; <code>PATCH /api/alerts/{id}</code> &mdash; Alert records &amp; status updates</li>
+                  <li><code>GET /api/thresholds</code> &amp; <code>PUT /api/thresholds</code> &mdash; User threshold settings</li>
+                </ul>
+              </div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-header">
+                <div>
+                  <h2 class="panel-title">Project Synopsis &amp; Team (Group No. 104)</h2>
+                  <p class="panel-subtitle">B.Tech. (CSE) Session 2026&ndash;27 &bull; GLA University, Mathura</p>
+                </div>
+              </div>
+
+              <div class="project-info-body">
+                <p class="info-lead">
+                  <strong>Cloud-Based Smart Resource Monitoring and Management System</strong> provides a centralized dashboard for monitoring AWS EC2 infrastructure via Amazon CloudWatch metrics, Java Spring Boot REST APIs, and MySQL persistence.
+                </p>
+
+                <div class="supervisor-pill">
+                  <span>Project Supervisor:</span>
+                  <strong>Madhu Sudan Kumar</strong>
+                </div>
+
+                <h3 class="form-section-title">Team Role Allocation</h3>
+                <div class="team-list">
+                  <div class="team-row">
+                    <div>
+                      <strong>Sampada Saxena</strong> <span class="mono-muted">23150001952</span>
+                      <div class="team-role">Cloud Infrastructure &amp; Deployment (AWS EC2, IAM &amp; setup)</div>
+                    </div>
+                  </div>
+                  <div class="team-row">
+                    <div>
+                      <strong>Aditya Fauzdar</strong> <span class="mono-muted">2315000110</span>
+                      <div class="team-role">Backend &amp; API Development (Java / Spring Boot REST APIs)</div>
+                    </div>
+                  </div>
+                  <div class="team-row">
+                    <div>
+                      <strong>Charu Sharma</strong> <span class="mono-muted">2315000647</span>
+                      <div class="team-role">Frontend &amp; Dashboard Development (HTML, CSS, JavaScript UI)</div>
+                    </div>
+                  </div>
+                  <div class="team-row">
+                    <div>
+                      <strong>Aditi Garg</strong> <span class="mono-muted">2315000094</span>
+                      <div class="team-role">Monitoring, Alerts &amp; Automation (CloudWatch metrics &amp; threshold rules)</div>
+                    </div>
+                  </div>
+                  <div class="team-row">
+                    <div>
+                      <strong>Rani</strong> <span class="mono-muted">2315001800</span>
+                      <div class="team-role">Database, Testing &amp; Documentation (MySQL schema &amp; QA)</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Instance Inspector Slide-Over Drawer -->
+  <div id="drawerBackdrop" class="drawer-backdrop hidden" aria-hidden="true"></div>
+  <aside id="instanceDrawer" class="drawer hidden" aria-label="Instance Inspector">
+    <div class="drawer-header">
+      <div>
+        <h2 id="drawerTitle" class="drawer-title">Instance Details</h2>
+        <p id="drawerSubtitle" class="drawer-subtitle">i-0000000</p>
+      </div>
+      <button id="closeDrawerBtn" class="icon-btn" type="button" aria-label="Close Inspector">&times;</button>
+    </div>
+    <div id="drawerBody" class="drawer-body"></div>
+  </aside>
+
+  <!-- Register Instance Modal -->
+  <div id="addInstanceModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="modalTitle" class="panel-title">Register AWS EC2 Resource</h2>
+        <button id="closeModalBtn" class="icon-btn" type="button" aria-label="Close">&times;</button>
+      </div>
+      <form id="addInstanceForm" class="threshold-form">
+        <label class="field">
+          <span>Instance Name</span>
+          <input id="newInstName" type="text" placeholder="e.g. analytics-worker-02" required />
+        </label>
+        <div class="form-grid-2">
+          <label class="field">
+            <span>Instance Type</span>
+            <select id="newInstType" class="control-select">
+              <option value="t3.micro">t3.micro ($7.59/mo)</option>
+              <option value="t3.small">t3.small ($15.18/mo)</option>
+              <option value="t3.medium" selected>t3.medium ($30.37/mo)</option>
+              <option value="t3.large">t3.large ($60.74/mo)</option>
+              <option value="m5.large">m5.large ($70.08/mo)</option>
+              <option value="c5.xlarge">c5.xlarge ($124.10/mo)</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>AWS Region</span>
+            <select id="newInstRegion" class="control-select">
+              <option value="ap-south-1">ap-south-1 (Mumbai)</option>
+              <option value="us-east-1">us-east-1 (N. Virginia)</option>
+              <option value="eu-west-1">eu-west-1 (Ireland)</option>
+            </select>
+          </label>
+        </div>
+        <label class="field">
+          <span>Workload Profile</span>
+          <select id="newInstProfile" class="control-select">
+            <option value="balanced">Balanced Web / API Service</option>
+            <option value="compute">Compute Intensive Worker</option>
+            <option value="idle">Low-Traffic / Staging Node</option>
+          </select>
+        </label>
+        <div class="form-actions">
+          <button class="btn btn-primary" type="submit">Add Resource</button>
+          <button id="cancelModalBtn" class="btn btn-secondary" type="button">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <script defer src="js/api.js"></script>
+  <script defer src="js/simulator.js"></script>
+  <script defer src="js/charts.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>
